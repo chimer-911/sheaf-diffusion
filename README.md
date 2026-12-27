@@ -8,15 +8,21 @@ Based on Bodnar et al., [*Neural Sheaf Diffusion: A Topological Perspective on H
 
 Standard Graph Convolutional Networks average neighboring node features together, which works well under **homophily** (connected nodes share classes) but degrades under **heterophily** (connected nodes differ).
 
-`OrthogonalSheafConv` attaches a \(d\)-dimensional vector space (*stalk*) across \(f\) channels to each node and learns per-edge Special Orthogonal transport maps \(F_{u \trianglelefteq e}, F_{v \trianglelefteq e} \in SO(d)\) via the **Cayley transform** of a learned skew-symmetric generator \(A = U - U^\top\):
+`OrthogonalSheafConv` attaches a $`d`$-dimensional vector space (*stalk*) across $`f`$ channels to each node and learns per-edge Special Orthogonal transport maps $`F_{u \trianglelefteq e}, F_{v \trianglelefteq e} \in SO(d)`$ via the **Cayley transform** of a learned skew-symmetric generator $`A = U - U^\top`$:
 
-$$F = (I + A)^{-1}(I - A), \qquad F^\top F = I_d, \quad \det(F) = +1$$
+```math
+F = (I + A)^{-1}(I - A), \qquad F^\top F = I_d, \quad \det(F) = +1
+```
 
-Each layer computes the degree-normalized edge coboundary (transport mismatch) and discrete Sheaf Laplacian \(\Delta_{\mathcal{F}}\):
+Each layer computes the degree-normalized edge coboundary (transport mismatch) and discrete Sheaf Laplacian $`\Delta_{\mathcal{F}}`$:
 
-$$\delta_e = F_{v \trianglelefteq e}\tilde{X}_v - F_{u \trianglelefteq e}\tilde{X}_u, \qquad \mathcal{E}_e = \frac{1}{df}\|\delta_e\|_F^2$$
+```math
+\delta_e = F_{v \trianglelefteq e}\tilde{X}_v - F_{u \trianglelefteq e}\tilde{X}_u, \qquad \mathcal{E}_e = \frac{1}{df}\|\delta_e\|_F^2
+```
 
-$$X^{(t+1)} = X^{(t)} - \sigma(\epsilon)\,\mathrm{ELU}\!\left(W_1 (\Delta_{\mathcal{F}} X^{(t)}) W_2\right)$$
+```math
+X^{(t+1)} = X^{(t)} - \sigma(\epsilon)\,\mathrm{ELU}\!\left(W_1 (\Delta_{\mathcal{F}} X^{(t)}) W_2\right)
+```
 
 ## Installation
 
